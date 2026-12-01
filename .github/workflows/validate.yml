@@ -1,0 +1,15 @@
+# Checks the templates and the profile as Community Applications reads them (scripts/validate.py), and that every
+# address in them answers, on each push to main and each pull request.
+name: validate
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/validate.py --check-urls ca_profile.xml templates/*.xml

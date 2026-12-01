@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommunityApplications>
+  <Profile>Raildyne Audio makes Ultraviolet, a music player for your own library, and UV Server, the self-hosted server that brings that library to your phone and computers. The templates here run Raildyne's own images from Docker Hub, with the settings their documentation gives. Questions and problems go to this repository's issues.</Profile>
+  <Icon>https://raildyne.audio/icon-512.png</Icon>
+  <WebPage>https://raildyne.audio</WebPage>
+</CommunityApplications>
