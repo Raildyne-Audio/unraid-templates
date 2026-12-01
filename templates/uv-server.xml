@@ -6,6 +6,8 @@
   The image is named with its registry (docker.io/): Unraid uses a Docker Hub sign-in only for an image so named.
   Host networking, so Ultraviolet finds the server on the home network (mDNS) and the server sees the address each
   request comes from. The music is read-only, read as nobody:users (99:100), as Unraid's shares are written.
+  Its ports are variables (UV_PORT, UV_WEB_PORT), as Unraid maps no ports on the host's network, and so its WebUI
+  address names the web page's port as it is: Unraid fills [PORT:n] in only from a port it maps.
 -->
 <Container version="2">
   <Name>UV-Server</Name>
@@ -18,9 +20,9 @@
   <Project>https://raildyne.audio/ultraviolet</Project>
   <Overview>The self-hosted music server for Ultraviolet: your music library on your phone and computers, played from this server at home, with Opus and AAC streams for slow or metered connections.&#xD;
 &#xD;
-The folder set as Music is held as a library at the first start; more are added from the app. The server has no web page: it is added in Ultraviolet (Settings → Sources → Add a server → UV Server), which finds it on the home network. Until its owner account is made, it asks for the setup code this container prints in its log.</Overview>
+The folder set as Music is held as a library at the first start; more are added from the app. Its web page (WebUI) shows the setup code until the owner account is made, makes that account, and then shows the owner how the server is. It is added in Ultraviolet (Settings → Sources → Add a server → UV Server), which finds it on the home network.</Overview>
   <Category>MediaServer:Music</Category>
-  <WebUI/>
+  <WebUI>http://[IP]:[PORT:3660]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/raildyne/unraid-templates/main/templates/uv-server.xml</TemplateURL>
   <Icon>https://raildyne.audio/brand/ultraviolet-icon-primary-512.png</Icon>
   <ExtraParams/>
@@ -28,6 +30,8 @@ The folder set as Music is held as a library at the first start; more are added 
   <Requires>Ultraviolet, Raildyne's music player, on a computer or phone, to play from it.</Requires>
   <Config Name="Music" Target="/music" Default="/mnt/user/Music" Mode="ro" Description="Your music folder, held as a library at the first start. Read-only here; editing tags or deleting tracks from the app needs it read-write." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/Music</Config>
   <Config Name="Server data" Target="/data" Default="/mnt/user/appdata/uv-server" Mode="rw" Description="The server's own folder: its index, artwork, accounts and key. Keep it on a pool, not the array." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/uv-server</Config>
+  <Config Name="Server port" Target="UV_PORT" Default="3650" Mode="" Description="The port Ultraviolet reaches the server at (HTTPS)." Type="Variable" Display="always" Required="true" Mask="false">3650</Config>
+  <Config Name="Web page port" Target="UV_WEB_PORT" Default="3660" Mode="" Description="The port of the server's web page (plain HTTP, answered on the home network only). Changed here, change the WebUI address in Advanced View to it too." Type="Variable" Display="always" Required="true" Mask="false">3660</Config>
   <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="The user the server runs as: one who can read the music (99 is nobody)." Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
   <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="That user's group (100 is users)." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
 </Container>
