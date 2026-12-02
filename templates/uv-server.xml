@@ -3,7 +3,8 @@
   UV Server for Unraid. The template's source is the server's own repository (raildyne/uv-server,
   tool/unraid/uv-server.xml); this copy is what Community Applications lists.
 
-  The image is named with its registry (docker.io/): Unraid uses a Docker Hub sign-in only for an image so named.
+  The image is public. It is named with its registry (docker.io/), as it had to be while private: Unraid uses a Docker
+  Hub sign-in only for an image so named.
   Host networking, so Ultraviolet finds the server on the home network (mDNS) and the server sees the address each
   request comes from. The music is read-only, read as nobody:users (99:100), as Unraid's shares are written.
   Its ports are variables (UV_PORT, UV_WEB_PORT), as Unraid maps no ports on the host's network, and so its WebUI

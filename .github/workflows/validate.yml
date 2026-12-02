@@ -11,5 +11,5 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: python3 scripts/validate.py --check-urls ca_profile.xml templates/*.xml
