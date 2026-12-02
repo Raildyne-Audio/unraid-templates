@@ -16,14 +16,14 @@
   <Network>host</Network>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
-  <Support>https://github.com/raildyne/unraid-templates/issues</Support>
+  <Support>https://github.com/Raildyne-Audio/unraid-templates/issues</Support>
   <Project>https://raildyne.audio/ultraviolet</Project>
   <Overview>The self-hosted music server for Ultraviolet: your music library on your phone and computers, played from this server at home, with Opus and AAC streams for slow or metered connections.&#xD;
 &#xD;
 The folder set as Music is held as a library at the first start; more are added from the app. Its web page (WebUI) shows the setup code until the owner account is made, makes that account, and then shows the owner how the server is. It is added in Ultraviolet (Settings → Sources → Add a server → UV Server), which finds it on the home network.</Overview>
   <Category>MediaServer:Music</Category>
   <WebUI>http://[IP]:[PORT:3660]/</WebUI>
-  <TemplateURL>https://raw.githubusercontent.com/raildyne/unraid-templates/main/templates/uv-server.xml</TemplateURL>
+  <TemplateURL>https://raw.githubusercontent.com/Raildyne-Audio/unraid-templates/main/templates/uv-server.xml</TemplateURL>
   <Icon>https://raildyne.audio/brand/ultraviolet-icon-primary-512.png</Icon>
   <ExtraParams/>
   <PostArgs/>
