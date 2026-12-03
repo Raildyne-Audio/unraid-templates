@@ -22,7 +22,7 @@ The defaults:
 Its web page (Docker → UV-Server → WebUI, `http://<unraid server>:3660/`, home network only) shows the setup code
 until the owner account is made, makes that account, and then shows how the server is, with a code for pairing a
 phone. The setup code is in the container's log too (Docker → UV-Server → Logs). Then add the server in Ultraviolet:
-Settings → Sources → Add a server → UV Server.
+Settings → Sources → Add server → UV Server.
 
 The template's source is the server's own repository (`tool/unraid/uv-server.xml`); this copy is the one Community
 Applications lists. A change is made there first, then copied here.
