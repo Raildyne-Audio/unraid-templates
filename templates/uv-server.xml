@@ -25,7 +25,7 @@ The folder set as Music is held as a library at the first start; more are added 
   <Category>MediaServer:Music</Category>
   <WebUI>http://[IP]:[PORT:3660]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/Raildyne-Audio/unraid-templates/main/templates/uv-server.xml</TemplateURL>
-  <Icon>https://raildyne.audio/brand/ultraviolet-icon-primary-512.png</Icon>
+  <Icon>https://raw.githubusercontent.com/Raildyne-Audio/unraid-templates/main/images/uv-server-icon.png</Icon>
   <ExtraParams/>
   <PostArgs/>
   <Requires>Ultraviolet, Raildyne's music player, on a computer or phone, to play from it.</Requires>
